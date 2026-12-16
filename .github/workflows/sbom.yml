@@ -8,7 +8,12 @@ on:
 
 jobs:
   sbom:
-    uses: pgmac-net/pg-actions/.github/workflows/sbom.yml@0d5f976fe4adf0a759a036a21757a7697264d2ca # main
+    uses: pgmac-net/pg-actions/.github/workflows/sbom.yml@8bcd6bef6ff4eb754ea70002339c5a1ede528d79 # main
+    # Public repository: the isolated public-repo runners, which reach Dependency-Track's API
+    # server in-cluster rather than its ingress (pgmac-net/homelabia#629).
+    with:
+      runs-on: public-self-hosted
+      dt-api-url: http://dependency-track-api-server.ci.svc.cluster.local:8080
     secrets: inherit
     permissions:
       attestations: write

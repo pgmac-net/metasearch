@@ -18,9 +18,10 @@ permissions:
 
 jobs:
   build:
-    # self-hosted: builds via BuildKit over TCP to buildkitd.arc-runners.svc.cluster.local and
-    # pushes to macro.int.pgmac.net:5000, neither reachable outside the homelab. See pgmac-net/homelabia#176.
-    runs-on: self-hosted
+    # Self-hosted: builds via BuildKit over TCP and pushes to macro.int.pgmac.net:5000, neither
+    # reachable outside the homelab (pgmac-net/homelabia#176). Public repository, so the isolated
+    # public-repo runners and their own rootless BuildKit (pgmac-net/homelabia#629).
+    runs-on: public-self-hosted
     timeout-minutes: 30
     outputs:
       image-tag: ${{ steps.tag.outputs.tag }}
@@ -53,7 +54,7 @@ jobs:
         uses: docker/setup-buildx-action@v3
         with:
           driver: remote
-          endpoint: tcp://buildkitd.arc-runners.svc.cluster.local:1234
+          endpoint: tcp://buildkitd-public.arc-runners-public.svc.cluster.local:1234
 
       - name: Build and push Docker image
         id: push
@@ -160,12 +161,15 @@ jobs:
     # version per merge would bury the released versions.
     needs: [build]
     if: github.event_name == 'push' && github.ref_type == 'tag'
-    uses: pgmac-net/pg-actions/.github/workflows/image-sbom.yml@8d3f236e838c0d645c3c21e79e912f862283f853 # main
+    uses: pgmac-net/pg-actions/.github/workflows/image-sbom.yml@8bcd6bef6ff4eb754ea70002339c5a1ede528d79 # main
     with:
       image: macro.int.pgmac.net:5000/pg-metasearch
       digest: ${{ needs.build.outputs.image-digest }}
       tag: ${{ needs.build.outputs.image-tag }}
       insecure-registry: true
+      # The public runners reach Dependency-Track's API server in-cluster, not its ingress.
+      runs-on: public-self-hosted
+      dt-api-url: http://dependency-track-api-server.ci.svc.cluster.local:8080
     permissions:
       id-token: write
       attestations: write
