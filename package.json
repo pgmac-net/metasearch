@@ -20,7 +20,7 @@
     "@types/node": "24.5.2",
     "@types/react": "16.9.36",
     "@types/react-dom": "16.9.8",
-    "@types/sanitize-html": "2.16.0",
+    "@types/sanitize-html": "2.16.2",
     "@types/xml2js": "0.4.14",
     "normalize.css": "8.0.1",
     "sass": "1.93.1",
@@ -31,7 +31,7 @@
     "@aws-sdk/client-resource-groups-tagging-api": "3.1154.0",
     "@azure/msal-node": "7.1.0",
     "@microsoft/microsoft-graph-client": "3.0.7",
-    "axios": "1.20.0",
+    "axios": "1.21.0",
     "compression": "1.8.2",
     "date-fns": "4.1.0",
     "ejs": "6.0.1",
@@ -43,7 +43,7 @@
     "js-yaml": "5.4.1",
     "jsonwebtoken": "9.0.2",
     "marked": "16.3.0",
-    "sanitize-html": "2.18.2",
+    "sanitize-html": "2.19.0",
     "xml2js": "0.6.2"
   }
 }
